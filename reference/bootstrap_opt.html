@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">RainAttr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,14 +42,14 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">bootstrap_opt</span><span class="op">(</span></span>
 <span>  B_bootstrap <span class="op">=</span> <span class="fl">10000</span>,</span>
 <span>  bootstrap_type <span class="op">=</span> <span class="st">"PREB1"</span>,</span>
-<span>  bootstrap_zero <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  discretize_rain <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  winsorize_individual_rain <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  bootstrap_zero <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  discretize_rain <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  winsorize_individual_rain <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  individual_rain_interval <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">175</span><span class="op">)</span>,</span>
-<span>  winsorize_total_rain <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  winsorize_total_rain <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  total_rain_interval <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">6000</span>, <span class="fl">60000</span><span class="op">)</span>,</span>
 <span>  bootstrap_seed <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  bootstrap_parallel <span class="op">=</span> <span class="cn">F</span>,</span>
+<span>  bootstrap_parallel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  bootstrap_parallel_num_worker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu">parallel</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/parallel/detectCores.html" class="external-link">detectCores</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>  CI_level <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>  store_bootstrap_rain <span class="op">=</span> <span class="cn">FALSE</span></span>

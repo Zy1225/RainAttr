@@ -413,10 +413,10 @@ end_time = Sys.time()
 
 #
 end_time - start_time
-#> Time difference of 4.839595 mins
+#> Time difference of 4.80433 mins
 ```
 
-The total computational time was 4.84 minutes.
+The total computational time was 4.8 minutes.
 
 In the above example, we use the default PREB1 bootstrap proposed by Tho
 et al. (2025); hence, it is not necessary to explicitly specify
@@ -622,7 +622,7 @@ Residuals of the upwind (first-stage) LMM:
 
 ``` r
 
-head(residuals(boot_perm_result, model = 'upwind_lmm', residual_type = 'response', residual_scaled = T))
+head(residuals(boot_perm_result, model = 'upwind_lmm', residual_type = 'response', residual_scaled = TRUE))
 #>        1040        1826        1827        1830        1921        1954 
 #> -0.13134488 -1.37334048  1.98155739 -0.48260149  0.04352322  1.21770555
 ```
@@ -830,7 +830,7 @@ annual_map = eda(eda_type = "map_static",
               rain_col_name = 'Rain.Gauge.Measurement',
               day_column_name = 'TrialDay',
               year_column_name = 'Year',
-              use_raw = F,
+              use_raw = FALSE,
               longlat_column_names = c("Gauge.Longitude", "Gauge.Latitude"),
               long_lim = c(55,60),
               lat_lim = c(22,25),
@@ -842,8 +842,40 @@ annual_map = eda(eda_type = "map_static",
               elev_resolution = 2,
               positive_subset = Rain.Gauge.Measurement > 0
 )
+#> The rnaturalearthhires package needs to be installed.
+#> Installing the rnaturalearthhires package.
+#>  
+#> 
+#> → Package library at /home/runner/work/_temp/Library.
+#> 
+#> → Will install 1 package.
+#> 
+#> → The package (0 B) is cached.
+#> 
+#> + rnaturalearthhires   1.0.0.9000 [bld][cmp] (GitHub: e4736f6)
+#> 
+#>   
+#> 
+#> ℹ No downloads are needed, 1 pkg is cached
+#> 
+#> ✔ Got rnaturalearthhires 1.0.0.9000 (source) (21.38 MB)
+#> 
+#> ℹ Packaging rnaturalearthhires 1.0.0.9000
+#> 
+#> ✔ Packaged rnaturalearthhires 1.0.0.9000 (2.6s)
+#> 
+#> ℹ Building rnaturalearthhires 1.0.0.9000
+#> 
+#> ✔ Built rnaturalearthhires 1.0.0.9000 (23.3s)
+#> 
+#> ✔ Installed rnaturalearthhires 1.0.0.9000 (github::ropensci/rnaturalearthhires@e4736f6) (1.1s)
+#> 
+#> ✔ 1 pkg: added 1, dld 1 (NA B) [34.5s]
+#> 
 #> Mosaicing & Projecting
+#> 
 #> Clipping DEM to bbox
+#> 
 #> Note: Elevation units are in meters.
 annual_map
 ```
@@ -869,7 +901,7 @@ animated_map = eda(eda_type = "map_dynamic",
               rain_col_name = 'Rain.Gauge.Measurement',
               day_column_name = 'TrialDay',
               year_column_name = 'Year',
-              use_raw = F,
+              use_raw = FALSE,
               longlat_column_names = c("Gauge.Longitude", "Gauge.Latitude"),
               long_lim = c(55,60),
               lat_lim = c(20,25),
@@ -1611,7 +1643,7 @@ fig11_permutation = ggplot2::ggplot() +
       ggplot2::ylab('Permutation Density') +
       ggplot2::theme_bw() + ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
 
-ggpubr::ggarrange(fig11_bootstrap, fig11_permutation, nrow = 1, common.legend = T, legend = 'bottom')
+ggpubr::ggarrange(fig11_bootstrap, fig11_permutation, nrow = 1, common.legend = TRUE, legend = 'bottom')
 ```
 
 ![](RainAttr_files/figure-html/unnamed-chunk-26-1.png)
