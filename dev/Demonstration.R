@@ -184,30 +184,30 @@ testing_PREB1  = rain_attr(
   x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
   target_only = FALSE,
   #TRUE = perform bootstrap inference on attribution and SATE
-  bootstrap =T,
+  bootstrap =TRUE,
   bootstrap_option = bootstrap_opt(
     #Number of bootstrap runs
     B_bootstrap = 500,
     #Type of bootstrap: 'PREB0', 'PREB1', 'PREB2', 'REB0', 'REB1', 'REB2', 'MREB1'
     bootstrap_type = 'PREB1',
     #Whether to bootstrap zeros (i.e., rainfall event indicators)
-    bootstrap_zero = F,
+    bootstrap_zero = FALSE,
     #Probability threshold used for bootstrapping rainfall event indicators
     # positive_prob_threshold = NULL,
     #Whether to discretize the bootstrapped rainfall (at raw scale)
-    discretize_rain = T,
+    discretize_rain = TRUE,
     #Whether to winsorize individual bootstrapped rainfall to ensure each of them is <= individual_rain_interval[2]
-    winsorize_individual_rain = T,
+    winsorize_individual_rain = TRUE,
     #lower and upper bounds for adjusting bootstrapped individual rainfall values that are too large when winsorize_individual_rain = TRUE
     individual_rain_interval = c(100, 175),
     #Whether to winsorize the total bootstrapped rainfall (for all downwind observations) to ensure it is within total_rain_interval
-    winsorize_total_rain = F,
+    winsorize_total_rain = FALSE,
     # lower and upper bounds for adjusting the total of bootstrapped rainfall values when winsorize_total_rain = TRUE
     total_rain_interval = c(6000, 60000),
     #Seed for reproducibility
     bootstrap_seed = 123,
     #Whether to parallelize the bootstraps
-    bootstrap_parallel = T,
+    bootstrap_parallel = TRUE,
     #Number of workers for parallelization
     bootstrap_parallel_num_worker = parallel::detectCores() - 1,
     #Confidence level of bootstrap CI
@@ -253,18 +253,18 @@ testing_perm = rain_attr(
   attr_type = 'No',
   x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
   target_only = FALSE,
-  bootstrap =F,
+  bootstrap =FALSE,
   bootstrap_option = NULL,
-  permutation = T,
+  permutation = TRUE,
   permutation_option = permutation_opt(
     # Number of permutation run
     B_permutation = 500,
     # Whether to permute the elements within each row of ionizer_operation_input
-    permute_between_ionizer = T,
+    permute_between_ionizer = TRUE,
     # Whether to permute the rows of ionizer_operation_input
-    permute_all_ionizers_between_day = F,
+    permute_all_ionizers_between_day = FALSE,
     # Whether to permute the rows of gauge-day level of ionizer_operation_input
-    permute_between_gaugeday = T,
+    permute_between_gaugeday = TRUE,
     # Data frame containing day-level information on the operating states (1 for active, 0 for inactive) of all ionizers for all days of the trial
     ionizer_operation_input = ionizer_operation,
     # A matrix containing gauge-day (row) level information on whether each gauge is downwind of an ionizer (column) on a particular day
@@ -278,7 +278,7 @@ testing_perm = rain_attr(
     #Seed for reproducibility
     permutation_seed = 123,
     #Whether to parallelize the permutations
-    permutation_parallel = T,
+    permutation_parallel = TRUE,
     #Number of workers for parallelization
     permutation_parallel_num_worker = parallel::detectCores() - 1
   )
@@ -305,45 +305,45 @@ test  = rain_attr(
   x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
   target_only = FALSE,
   #TRUE = perform bootstrap inference on attribution and SATE
-  bootstrap =T,
+  bootstrap =TRUE,
   bootstrap_option = bootstrap_opt(
     #Number of bootstrap runs
     B_bootstrap = 500,
     #Type of bootstrap: 'PREB0', 'PREB1', 'PREB2', 'REB0', 'REB1', 'REB2', 'MREB1'
     bootstrap_type = 'PREB1',
     #Whether to bootstrap zeros (i.e., rainfall event indicators)
-    bootstrap_zero = F,
+    bootstrap_zero = FALSE,
     #Probability threshold used for bootstrapping rainfall event indicators
     positive_prob_threshold = NULL,
     #Whether to discretize the bootstrapped rainfall (at raw scale)
-    discretize_rain = T,
+    discretize_rain = TRUE,
     #Whether to winsorize individual bootstrapped rainfall to ensure each of them is <= individual_rain_interval[2]
-    winsorize_individual_rain = T,
+    winsorize_individual_rain = TRUE,
     #lower and upper bounds for adjusting bootstrapped individual rainfall values that are too large when winsorize_individual_rain = TRUE
     individual_rain_interval = c(100, 175),
     #Whether to winsorize the total bootstrapped rainfall (for all downwind observations) to ensure it is within total_rain_interval
-    winsorize_total_rain = F,
+    winsorize_total_rain = FALSE,
     # lower and upper bounds for adjusting the total of bootstrapped rainfall values when winsorize_total_rain = TRUE
     total_rain_interval = c(6000, 60000),
     #Seed for reproducibility
     bootstrap_seed = 123,
     #Whether to parallelize the bootstraps
-    bootstrap_parallel = T,
+    bootstrap_parallel = TRUE,
     #Number of workers for parallelization
     bootstrap_parallel_num_worker = parallel::detectCores() - 1,
     #Confidence level of bootstrap CI
     CI_level = 0.95
   ),
-  permutation = T,
+  permutation = TRUE,
   permutation_option = permutation_opt(
     # Number of permutation run
     B_permutation = 500,
     # Whether to permute the elements within each row of ionizer_operation_input
-    permute_between_ionizer = T,
+    permute_between_ionizer = TRUE,
     # Whether to permute the rows of ionizer_operation_input
-    permute_all_ionizers_between_day = F,
+    permute_all_ionizers_between_day = FALSE,
     # Whether to permute the rows of gauge-day level of ionizer_operation_input
-    permute_between_gaugeday = T,
+    permute_between_gaugeday = TRUE,
     # Data frame containing day-level information on the operating states (1 for active, 0 for inactive) of all ionizers for all days of the trial
     ionizer_operation_input = ionizer_operation,
     # A matrix containing gauge-day (row) level information on whether each gauge is downwind of an ionizer (column) on a particular day
@@ -357,7 +357,7 @@ test  = rain_attr(
     #Seed for reproducibility
     permutation_seed = 123,
     #Whether to parallelize the permutations
-    permutation_parallel = T,
+    permutation_parallel = TRUE,
     #Number of workers for parallelization
     permutation_parallel_num_worker = parallel::detectCores() - 1
   )
@@ -386,7 +386,7 @@ test_eda = eda(eda_type = "ts_by_gauge_interactive",
               rain_col_name = 'Rain.Gauge.Measurement',
               day_column_name = 'TrialDay',
               year_column_name = 'Year',
-              use_raw = F,
+              use_raw = FALSE,
               gauge_id_column_name = 'Gauge.ID',
               ts_focus_gauge = c(1,2),
               longlat_column_names = c("Gauge.Longitude", "Gauge.Latitude"),
@@ -416,7 +416,7 @@ test_focus =eda(eda_type = "ts_by_gauge",
                 rain_col_name = 'Rain.Gauge.Measurement',
                 day_column_name = 'TrialDay',
                 year_column_name = 'Year',
-                use_raw = F,
+                use_raw = FALSE,
                 gauge_id_column_name = 'Gauge.ID',
                 ts_focus_gauge = high_gauges,
                 longlat_column_names = c("Gauge.Longitude", "Gauge.Latitude"),
@@ -444,7 +444,7 @@ animation_out = eda(eda_type = "map_dynamic",
                     rain_col_name = 'Rain.Gauge.Measurement',
                     day_column_name = 'TrialDay',
                     year_column_name = 'Year',
-                    use_raw = F,
+                    use_raw = FALSE,
                     gauge_id_column_name = 'Gauge.ID',
                     ts_focus_gauge = c(1,2),
                     longlat_column_names = c("Gauge.Longitude", "Gauge.Latitude"),
@@ -628,7 +628,7 @@ gganimate::animate(
 # #
 # z_downwind_name = setdiff(names(lme4::fixef(asd$fitted_models$downwind_lmm_fit)), c('(Intercept)',x_downwind_name))
 # downwind_separate_formula = remove_fixed_terms(input_formula = downwind_lmm_formula, vars_to_remove = z_downwind_name)
-# target_only = F
+# target_only = FALSE
 # attr_type = 'ThoEtAl'
 
 # asd2  = rain_attr(data = oman,
@@ -646,14 +646,14 @@ gganimate::animate(
 #                   attr_type = 'ThoEtAl',
 #                   x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                   target_only = FALSE,
-#                   bootstrap =T,
+#                   bootstrap =TRUE,
 #                   bootstrap_option = bootstrap_opt(B_bootstrap = 3,
 #                                                       bootstrap_type = 'REB1',
-#                                                       bootstrap_zero = T,
+#                                                       bootstrap_zero = TRUE,
 #                                                       positive_prob_threshold = NULL,
-#                                                       discretize_rain = T,
-#                                                       winsorize_individual_rain = T,
-#                                                       winsorize_total_rain = T,
+#                                                       discretize_rain = TRUE,
+#                                                       winsorize_individual_rain = TRUE,
+#                                                       winsorize_total_rain = TRUE,
 #                                                       CI_level = 0.95
 #                   )
 # )
@@ -689,14 +689,14 @@ gganimate::animate(
 #                         attr_type = 'No',
 #                         x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                         target_only = FALSE,
-#                         bootstrap =T,
+#                         bootstrap =TRUE,
 #                         bootstrap_option = bootstrap_opt(B_bootstrap = 3,
 #                                                             bootstrap_type = 'PREB1',
-#                                                             bootstrap_zero = F,
+#                                                             bootstrap_zero = FALSE,
 #                                                             positive_prob_threshold = NULL,
-#                                                             discretize_rain = F,
-#                                                             winsorize_individual_rain = F,
-#                                                             winsorize_total_rain = F,
+#                                                             discretize_rain = FALSE,
+#                                                             winsorize_individual_rain = FALSE,
+#                                                             winsorize_total_rain = FALSE,
 #                                                             CI_level = 0.95
 #                         )
 # )
@@ -730,14 +730,14 @@ gganimate::animate(
 #                         attr_type = 'No',
 #                         x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                         target_only = FALSE,
-#                         bootstrap =T,
+#                         bootstrap =TRUE,
 #                         bootstrap_option = bootstrap_opt(B_bootstrap = 10,
 #                                                             bootstrap_type = 'PREB2',
-#                                                             bootstrap_zero = F,
+#                                                             bootstrap_zero = FALSE,
 #                                                             positive_prob_threshold = NULL,
-#                                                             discretize_rain = F,
-#                                                             winsorize_individual_rain = F,
-#                                                             winsorize_total_rain = F,
+#                                                             discretize_rain = FALSE,
+#                                                             winsorize_individual_rain = FALSE,
+#                                                             winsorize_total_rain = FALSE,
 #                                                             CI_level = 0.95
 #                         )
 # )
@@ -762,14 +762,14 @@ gganimate::animate(
 #                        attr_type = 'No',
 #                        x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                        target_only = FALSE,
-#                        bootstrap =T,
+#                        bootstrap =TRUE,
 #                        bootstrap_option = bootstrap_opt(B_bootstrap = 10,
 #                                                            bootstrap_type = 'REB2',
-#                                                            bootstrap_zero = F,
+#                                                            bootstrap_zero = FALSE,
 #                                                            positive_prob_threshold = NULL,
-#                                                            discretize_rain = F,
-#                                                            winsorize_individual_rain = F,
-#                                                            winsorize_total_rain = F,
+#                                                            discretize_rain = FALSE,
+#                                                            winsorize_individual_rain = FALSE,
+#                                                            winsorize_total_rain = FALSE,
 #                                                            CI_level = 0.95
 #                        )
 # )
@@ -793,14 +793,14 @@ gganimate::animate(
 #                                       attr_type = 'No',
 #                                       x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                                       target_only = FALSE,
-#                                       bootstrap =T,
+#                                       bootstrap =TRUE,
 #                                       bootstrap_option = bootstrap_opt(B_bootstrap = 10,
 #                                                                           bootstrap_type = 'REB2',
-#                                                                           bootstrap_zero = T,
+#                                                                           bootstrap_zero = TRUE,
 #                                                                           positive_prob_threshold = NULL,
-#                                                                           discretize_rain = F,
-#                                                                           winsorize_individual_rain = F,
-#                                                                           winsorize_total_rain = F,
+#                                                                           discretize_rain = FALSE,
+#                                                                           winsorize_individual_rain = FALSE,
+#                                                                           winsorize_total_rain = FALSE,
 #                                                                           CI_level = 0.95
 #                                       )
 # )
@@ -828,14 +828,14 @@ gganimate::animate(
 #                                                attr_type = 'No',
 #                                                x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                                                target_only = FALSE,
-#                                                bootstrap =T,
+#                                                bootstrap =TRUE,
 #                                                bootstrap_option = bootstrap_opt(B_bootstrap = 10,
 #                                                                                    bootstrap_type = 'REB2',
-#                                                                                    bootstrap_zero = T,
+#                                                                                    bootstrap_zero = TRUE,
 #                                                                                    positive_prob_threshold = NULL,
-#                                                                                    discretize_rain = T,
-#                                                                                    winsorize_individual_rain = T,
-#                                                                                    winsorize_total_rain = T,
+#                                                                                    discretize_rain = TRUE,
+#                                                                                    winsorize_individual_rain = TRUE,
+#                                                                                    winsorize_total_rain = TRUE,
 #                                                                                    CI_level = 0.95
 #                                                )
 # )
@@ -853,7 +853,7 @@ gganimate::animate(
 
 #TODO: verify the results with bootstrap paper for REB1 and MREB1 (need to modify the prob argument in sample() to match bootstrap paper), and then with
 #D:\Postdoc\Simulation\Replicate ISR Results\Bootstrap Analysis with generate_zero_T and scaled_h_sampling and Correct Scaling REB1 using Oman Data.R
-#particularly for bootstrap_zero = T, discretize_rain = T, winsorize_individual_rain = T, winsorize_total_rain = T - but this might need some restructuring of the bootstrap_downwind() since the ordering of sampling matters!
+#particularly for bootstrap_zero = TRUE, discretize_rain = TRUE, winsorize_individual_rain = TRUE, winsorize_total_rain = TRUE - but this might need some restructuring of the bootstrap_downwind() since the ordering of sampling matters!
 
 #Testing permutation
 # set.seed(123)
@@ -872,14 +872,14 @@ gganimate::animate(
 #                     attr_type = 'No',
 #                     x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                     target_only = FALSE,
-#                     bootstrap =F,
+#                     bootstrap =FALSE,
 #                     bootstrap_option = NULL,
-#                     permutation = T,
+#                     permutation = TRUE,
 #                     permutation_option = permutation_opt(
 #                       B_permutation = 5,
-#                       permute_between_ionizer = T,
-#                       permute_all_ionizers_between_day = T,
-#                       permute_between_gaugeday = T,
+#                       permute_between_ionizer = TRUE,
+#                       permute_all_ionizers_between_day = TRUE,
+#                       permute_between_gaugeday = TRUE,
 #                       ionizer_operation_input = ionizer_operation,
 #                       gaugeday_downwind_input = gaugeday_downwind,
 #                       year_ionizer_list =
@@ -902,7 +902,7 @@ gganimate::animate(
 # ggpubr::ggarrange(plotlist = testing$permutation_plot_result$hatsate)
 
 
-#Replicating previous permutation analysis for permute_between_gaugeday = F
+#Replicating previous permutation analysis for permute_between_gaugeday = FALSE
 #Note we need to use sample.kind = 'Rounding' due to previous analysis loaded RData8.Rdata, which caused sample.kind = 'Rounding' from older R version instead of sample.kind = 'Rejection' in the latest R version
 # RNGkind(kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rounding")
 # set.seed(123)
@@ -921,14 +921,14 @@ gganimate::animate(
 #                                            attr_type = 'ChambersEtAl',
 #                                            x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                                            target_only = FALSE,
-#                                            bootstrap =F,
+#                                            bootstrap =FALSE,
 #                                            bootstrap_option = NULL,
-#                                            permutation = T,
+#                                            permutation = TRUE,
 #                                            permutation_option = permutation_opt(
 #                                              B_permutation = 6,
-#                                              permute_between_ionizer = T,
-#                                              permute_all_ionizers_between_day = T,
-#                                              permute_between_gaugeday = F,
+#                                              permute_between_ionizer = TRUE,
+#                                              permute_all_ionizers_between_day = TRUE,
+#                                              permute_between_gaugeday = FALSE,
 #                                              ionizer_operation_input = ionizer_operation,
 #                                              gaugeday_downwind_input = gaugeday_downwind,
 #                                              year_ionizer_list =
@@ -967,14 +967,14 @@ gganimate::animate(
 #                                            attr_type = 'ThoEtAl',
 #                                            x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                                            target_only = FALSE,
-#                                            bootstrap =F,
+#                                            bootstrap =FALSE,
 #                                            bootstrap_option = NULL,
-#                                            permutation = T,
+#                                            permutation = TRUE,
 #                                            permutation_option = permutation_opt(
 #                                              B_permutation = 6,
-#                                              permute_between_ionizer = T,
-#                                              permute_all_ionizers_between_day = T,
-#                                              permute_between_gaugeday = F,
+#                                              permute_between_ionizer = TRUE,
+#                                              permute_all_ionizers_between_day = TRUE,
+#                                              permute_between_gaugeday = FALSE,
 #                                              ionizer_operation_input = ionizer_operation,
 #                                              gaugeday_downwind_input = gaugeday_downwind,
 #                                              year_ionizer_list =
@@ -994,7 +994,7 @@ gganimate::animate(
 # max(abs(perm_result_TT$perm_attribution_proposed_matrix[1:6,c('apo','apl')] - my_perm_result_TT_ThoEtAl$permutation_result$hatattr))
 #
 #
-# #Replicate previosu analysis with permute_between_gaugeday = T
+# #Replicate previosu analysis with permute_between_gaugeday = TRUE
 # RNGkind(kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rounding")
 # set.seed(123)
 # my_perm_result_TT_ChambersEtAl = rain_attr(data = oman,
@@ -1012,14 +1012,14 @@ gganimate::animate(
 #                                            attr_type = 'ChambersEtAl',
 #                                            x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                                            target_only = FALSE,
-#                                            bootstrap =F,
+#                                            bootstrap =FALSE,
 #                                            bootstrap_option = NULL,
-#                                            permutation = T,
+#                                            permutation = TRUE,
 #                                            permutation_option = permutation_opt(
 #                                              B_permutation = 6,
-#                                              permute_between_ionizer = T,
-#                                              permute_all_ionizers_between_day = T,
-#                                              permute_between_gaugeday = T,
+#                                              permute_between_ionizer = TRUE,
+#                                              permute_all_ionizers_between_day = TRUE,
+#                                              permute_between_gaugeday = TRUE,
 #                                              ionizer_operation_input = ionizer_operation,
 #                                              gaugeday_downwind_input = gaugeday_downwind,
 #                                              year_ionizer_list =
@@ -1057,14 +1057,14 @@ gganimate::animate(
 #                                        attr_type = 'ThoEtAl',
 #                                        x_downwind_name = c('Gauge.Elevation', 'natural_pred'),
 #                                        target_only = FALSE,
-#                                        bootstrap =F,
+#                                        bootstrap =FALSE,
 #                                        bootstrap_option = NULL,
-#                                        permutation = T,
+#                                        permutation = TRUE,
 #                                        permutation_option = permutation_opt(
 #                                          B_permutation = 6,
-#                                          permute_between_ionizer = T,
-#                                          permute_all_ionizers_between_day = T,
-#                                          permute_between_gaugeday = T,
+#                                          permute_between_ionizer = TRUE,
+#                                          permute_all_ionizers_between_day = TRUE,
+#                                          permute_between_gaugeday = TRUE,
 #                                          ionizer_operation_input = ionizer_operation,
 #                                          gaugeday_downwind_input = gaugeday_downwind,
 #                                          year_ionizer_list =

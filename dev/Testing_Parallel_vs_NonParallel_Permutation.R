@@ -23,9 +23,9 @@ asd  = rain_attr(data = oman,
                  permutation = TRUE,
                  permutation_option = permutation_option(
                    B_permutation = 10000,
-                   permute_between_ionizer = T,
-                   permute_all_ionizers_between_day = F,
-                   permute_between_gaugeday = T,
+                   permute_between_ionizer = TRUE,
+                   permute_all_ionizers_between_day = FALSE,
+                   permute_between_gaugeday = TRUE,
                    ionizer_operation_input = ionizer_operation,
                    gaugeday_downwind_input = gaugeday_downwind,
                    year_ionizer_list =
@@ -41,7 +41,7 @@ asd  = rain_attr(data = oman,
                    ionizer_operation_year_column_name = 'Year',
                    ionizer_operation_day_column_name = 'TrialDay',
                    permutation_seed = 123,
-                   permutation_parallel = F,
+                   permutation_parallel = FALSE,
                    permutation_parallel_num_worker = NULL
                  ))
 
@@ -73,9 +73,9 @@ asd_parallel  = rain_attr(data = oman,
                           permutation = TRUE,
                           permutation_option = permutation_option(
                             B_permutation = 10000,
-                            permute_between_ionizer = T,
-                            permute_all_ionizers_between_day = F,
-                            permute_between_gaugeday = T,
+                            permute_between_ionizer = TRUE,
+                            permute_all_ionizers_between_day = FALSE,
+                            permute_between_gaugeday = TRUE,
                             ionizer_operation_input = ionizer_operation,
                             gaugeday_downwind_input = gaugeday_downwind,
                             year_ionizer_list =
@@ -91,7 +91,7 @@ asd_parallel  = rain_attr(data = oman,
                             ionizer_operation_year_column_name = 'Year',
                             ionizer_operation_day_column_name = 'TrialDay',
                             permutation_seed = 123,
-                            permutation_parallel = T,
+                            permutation_parallel = TRUE,
                             permutation_parallel_num_worker = parallel::detectCores() - 1
                           ))
 end.parallel.time = Sys.time()

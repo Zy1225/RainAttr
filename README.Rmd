@@ -129,4 +129,4 @@ citation("RainAttr")
 
 ## References
 
-Chambers, R., Ranjbar, S., Salvati, N., and Pacini, B. (2022). Weighting, informativeness and causal inference, with an application to rainfall enhancement. *Journal of the Royal Statistical Society: Series A (Statistics in Society)*, **185**, 1584–1612.
+Chambers, R., Beare, S., Peak, S. and Al-Kalbani, M. (2022) Nudging a Pseudo-Science Towards a Science—The Role of Statistics in a Rainfall Enhancement Trial in Oman. *International Statistical Review*, **90**, 346–373.

@@ -276,7 +276,7 @@ rain_attr = function(data, upwind_lmm_formula, instr_pred_name, instr_pred_type,
     }
   }else{
     if(bootstrap & bootstrap_option$bootstrap_zero){
-      stop('downwind_logistic_formula needs to be specified when bootstrap = T and bootstrap_option$bootstrap_zero = T')
+      stop('downwind_logistic_formula needs to be specified when bootstrap = TRUE and bootstrap_option$bootstrap_zero = TRUE')
     }
   }
 
@@ -816,7 +816,7 @@ fit_upwind_downwind_models = function(data, upwind_lmm_formula, instr_pred_name,
     data = cbind(data, stats::predict(upwind_lmm_fit, data, re.form = NA))
   }
   if(instr_pred_type == 'Conditional'){
-    data = cbind(data, stats::predict(upwind_lmm_fit, data, re.form = NULL, allow.new.levels = T))
+    data = cbind(data, stats::predict(upwind_lmm_fit, data, re.form = NULL, allow.new.levels = TRUE))
   }
   colnames(data)[ncol(data)] = instr_pred_name
   downwind_lmm_fit = lme4::lmer(downwind_lmm_formula, data = data[downwind & positive,], na.action = stats::na.fail)

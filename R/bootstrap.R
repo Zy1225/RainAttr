@@ -417,10 +417,10 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
 
         b_donor_group_label = sample(x = ori_downwind_positive_group_label,
                                      size = b_D_groups,
-                                     replace = T,
+                                     replace = TRUE,
                                      prob = cluster_sample_prob)
 
-        b_u = sample(x = final.hat.u,  size= b_D_groups, replace=T)
+        b_u = sample(x = final.hat.u,  size= b_D_groups, replace=TRUE)
 
 
 
@@ -428,7 +428,7 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
           target.units = (1:b_num_downwind_positive)[b_downwind_positive_group == b_downwind_positive_group_label[h] ]
           donor.units = (1:sum(downwind & ori_positive))[ori_downwind_positive_group == b_donor_group_label[h]]
           if(length(donor.units) > 1){
-            donating.units = sample(x=donor.units, size = length(target.units), replace = T)
+            donating.units = sample(x=donor.units, size = length(target.units), replace = TRUE)
           }else{
             donating.units = rep(donor.units, length(target.units))
           }
@@ -555,7 +555,7 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
 
 
 
-      },error=function(e){cat(b,"th","Bootstrap Run Skipped due to ERROR :",conditionMessage(e), "\n")})
+      },error=function(e){message(b,"th ","Bootstrap Run Skipped due to ERROR : ",conditionMessage(e))})
     }
 
   }else{
@@ -597,17 +597,17 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
 
       b_donor_group_label = sample(x = ori_downwind_positive_group_label,
                                    size = b_D_groups,
-                                   replace = T,
+                                   replace = TRUE,
                                    prob = cluster_sample_prob)
 
-      b_u = sample(x = final.hat.u,  size= b_D_groups, replace=T)
+      b_u = sample(x = final.hat.u,  size= b_D_groups, replace=TRUE)
 
 
       for(h in 1:b_D_groups){
         target.units = (1:b_num_downwind_positive)[b_downwind_positive_group == b_downwind_positive_group_label[h] ]
         donor.units = (1:sum(downwind & ori_positive))[ori_downwind_positive_group == b_donor_group_label[h]]
         if(length(donor.units) > 1){
-          donating.units = sample(x=donor.units, size = length(target.units), replace = T)
+          donating.units = sample(x=donor.units, size = length(target.units), replace = TRUE)
         }else{
           donating.units = rep(donor.units, length(target.units))
         }
@@ -758,15 +758,15 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
 
 
     #Perform correction based on the original estimates for each bootstrapped estimates matrix
-    bootstrap_attr_matrix = bootstrap_attr_matrix + matrix( data = rep(ori_attr_est - apply(bootstrap_attr_matrix,2, function(x){mean(x, na.rm = T)}), B_bootstrap),
+    bootstrap_attr_matrix = bootstrap_attr_matrix + matrix( data = rep(ori_attr_est - apply(bootstrap_attr_matrix,2, function(x){mean(x, na.rm = TRUE)}), B_bootstrap),
                                                             nrow = B_bootstrap, ncol = ncol(bootstrap_attr_matrix), byrow = TRUE)
 
-    bootstrap_sate_matrix = bootstrap_sate_matrix + matrix( data = rep(ori_sate_est - apply(bootstrap_sate_matrix,2, function(x){mean(x, na.rm = T)}), B_bootstrap),
+    bootstrap_sate_matrix = bootstrap_sate_matrix + matrix( data = rep(ori_sate_est - apply(bootstrap_sate_matrix,2, function(x){mean(x, na.rm = TRUE)}), B_bootstrap),
                                                             nrow = B_bootstrap, ncol = ncol(bootstrap_sate_matrix), byrow = TRUE)
 
     # bootstrap_downwind_lmm_param_matrix[,1: length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) ] =
     #   bootstrap_downwind_lmm_param_matrix[,1: length(lme4::fixef(ori_fitted_models$downwind_lmm_fit))] +
-    #   matrix( data = rep( lme4::fixef(ori_fitted_models$downwind_lmm_fit) - apply(bootstrap_downwind_lmm_param_matrix[,1: length(lme4::fixef(ori_fitted_models$downwind_lmm_fit))],2, function(x){mean(x, na.rm = T)}), B_bootstrap),
+    #   matrix( data = rep( lme4::fixef(ori_fitted_models$downwind_lmm_fit) - apply(bootstrap_downwind_lmm_param_matrix[,1: length(lme4::fixef(ori_fitted_models$downwind_lmm_fit))],2, function(x){mean(x, na.rm = TRUE)}), B_bootstrap),
     #           nrow = B_bootstrap, ncol = ncol(bootstrap_downwind_lmm_param_matrix[,1: length(lme4::fixef(ori_fitted_models$downwind_lmm_fit))]), byrow = TRUE)
 
     ori_fixef = lme4::fixef(ori_fitted_models$downwind_lmm_fit)
@@ -783,14 +783,14 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
 
     bootstrap_downwind_lmm_param_matrix[,(length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + 1): (length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_lmm_fit))[,'vcov']) )] =
       bootstrap_downwind_lmm_param_matrix[,(length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + 1): (length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_lmm_fit))[,'vcov']) ), drop = FALSE] *
-      matrix( data = rep( as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_lmm_fit))[,'vcov'] / apply(bootstrap_downwind_lmm_param_matrix[,(length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + 1): (length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_lmm_fit))[,'vcov']) ), drop = FALSE], 2, function(x){mean(x,na.rm = T)}), B_bootstrap  ),
+      matrix( data = rep( as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_lmm_fit))[,'vcov'] / apply(bootstrap_downwind_lmm_param_matrix[,(length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + 1): (length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_lmm_fit))[,'vcov']) ), drop = FALSE], 2, function(x){mean(x,na.rm = TRUE)}), B_bootstrap  ),
               nrow = B_bootstrap, ncol = ncol(bootstrap_downwind_lmm_param_matrix[,(length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + 1): (length(lme4::fixef(ori_fitted_models$downwind_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_lmm_fit))[,'vcov']) ), drop = FALSE]), byrow = TRUE)
 
     if(bootstrap_zero){
-      bootstrap_downwind_logistic_param_matrix = bootstrap_downwind_logistic_param_matrix + matrix(data = rep( stats::coef(ori_fitted_models$downwind_logistic_fit) - apply(bootstrap_downwind_logistic_param_matrix,2, function(x){mean(x, na.rm = T)}), B_bootstrap),
+      bootstrap_downwind_logistic_param_matrix = bootstrap_downwind_logistic_param_matrix + matrix(data = rep( stats::coef(ori_fitted_models$downwind_logistic_fit) - apply(bootstrap_downwind_logistic_param_matrix,2, function(x){mean(x, na.rm = TRUE)}), B_bootstrap),
                                                                                                    nrow = B_bootstrap, ncol = ncol(bootstrap_downwind_logistic_param_matrix), byrow = TRUE)
 
-      bootstrap_downwind_propensity_param_matrix = bootstrap_downwind_propensity_param_matrix + matrix(data = rep( stats::coef(ori_fitted_models$downwind_propensity_fit) - apply(bootstrap_downwind_propensity_param_matrix,2, function(x){mean(x, na.rm = T)}), B_bootstrap),
+      bootstrap_downwind_propensity_param_matrix = bootstrap_downwind_propensity_param_matrix + matrix(data = rep( stats::coef(ori_fitted_models$downwind_propensity_fit) - apply(bootstrap_downwind_propensity_param_matrix,2, function(x){mean(x, na.rm = TRUE)}), B_bootstrap),
                                                                                                        nrow = B_bootstrap, ncol = ncol(bootstrap_downwind_propensity_param_matrix), byrow = TRUE)
     }
 
@@ -798,7 +798,7 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
 
     # bootstrap_downwind_positive_target_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit))] =
     #   bootstrap_downwind_positive_target_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit))] +
-    #   matrix( data = rep( lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit) - apply(bootstrap_downwind_positive_target_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit))], 2, function(x){mean(x, na.rm = T)}), B_bootstrap),
+    #   matrix( data = rep( lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit) - apply(bootstrap_downwind_positive_target_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit))], 2, function(x){mean(x, na.rm = TRUE)}), B_bootstrap),
     #           nrow = B_bootstrap, ncol = ncol(bootstrap_downwind_positive_target_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit))]), byrow = TRUE)
 
     ori_target_fixef = lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)
@@ -816,12 +816,12 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
 
     bootstrap_downwind_positive_target_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_target_lmm_fit))[,'vcov'])   )] =
       bootstrap_downwind_positive_target_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_target_lmm_fit))[,'vcov'])   ), drop = FALSE] *
-      matrix( data = rep( as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_target_lmm_fit))[,'vcov']  / apply(bootstrap_downwind_positive_target_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_target_lmm_fit))[,'vcov'])   ), drop = FALSE], 2, function(x){mean(x,na.rm=T)}), B_bootstrap),
+      matrix( data = rep( as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_target_lmm_fit))[,'vcov']  / apply(bootstrap_downwind_positive_target_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_target_lmm_fit))[,'vcov'])   ), drop = FALSE], 2, function(x){mean(x,na.rm=TRUE)}), B_bootstrap),
               nrow = B_bootstrap, ncol = ncol(bootstrap_downwind_positive_target_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_target_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_target_lmm_fit))[,'vcov'])   ), drop = FALSE]), byrow = TRUE)
 
     # bootstrap_downwind_positive_control_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit))] =
     #   bootstrap_downwind_positive_control_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit))] +
-    #   matrix( data = rep( lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit) - apply(bootstrap_downwind_positive_control_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit))], 2, function(x){mean(x, na.rm = T)}), B_bootstrap),
+    #   matrix( data = rep( lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit) - apply(bootstrap_downwind_positive_control_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit))], 2, function(x){mean(x, na.rm = TRUE)}), B_bootstrap),
     #           nrow = B_bootstrap, ncol = ncol(bootstrap_downwind_positive_control_lmm_param_matrix[, 1: length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit))]), byrow = TRUE)
 
     ori_control_fixef = lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)
@@ -839,7 +839,7 @@ bootstrap_downwind = function(B_bootstrap, bootstrap_type, bootstrap_zero,
 
     bootstrap_downwind_positive_control_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_control_lmm_fit))[,'vcov'])   )] =
       bootstrap_downwind_positive_control_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_control_lmm_fit))[,'vcov'])   ), drop = FALSE] *
-      matrix( data = rep( as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_control_lmm_fit))[,'vcov']  / apply(bootstrap_downwind_positive_control_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_control_lmm_fit))[,'vcov'])   ), drop = FALSE], 2, function(x){mean(x,na.rm=T)}), B_bootstrap),
+      matrix( data = rep( as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_control_lmm_fit))[,'vcov']  / apply(bootstrap_downwind_positive_control_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_control_lmm_fit))[,'vcov'])   ), drop = FALSE], 2, function(x){mean(x,na.rm=TRUE)}), B_bootstrap),
               nrow = B_bootstrap, ncol = ncol(bootstrap_downwind_positive_control_lmm_param_matrix[,( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + 1 ): ( length(lme4::fixef(ori_fitted_models$downwind_positive_control_lmm_fit)) + length(as.data.frame(lme4::VarCorr(ori_fitted_models$downwind_positive_control_lmm_fit))[,'vcov'])   ), drop = FALSE]), byrow = TRUE)
 
   }
@@ -900,7 +900,7 @@ adjust_bootstrap_var_components = function(bootstrapped_var_components){
 
   su.se <- sqrt(diag(C.mat.b))
 
-  temp <- eigen(solve(C.mat.b),symmetric=T)
+  temp <- eigen(solve(C.mat.b),symmetric=TRUE)
   C.mat.b.neg.half <- temp$vectors%*%diag(sqrt(temp$values))
   M.mat.b <- cbind(rep(mu.me[1],nrow(complete_var_components)),rep(mu.me[2],nrow(complete_var_components)))
 
@@ -966,15 +966,15 @@ adjust_bootstrap_var_components = function(bootstrapped_var_components){
 
 bootstrap_opt = function(B_bootstrap = 10000,
                          bootstrap_type = 'PREB1',
-                         bootstrap_zero = T,
+                         bootstrap_zero = TRUE,
                          # positive_prob_threshold = NULL,
-                         discretize_rain = T,
-                         winsorize_individual_rain = T,
+                         discretize_rain = TRUE,
+                         winsorize_individual_rain = TRUE,
                          individual_rain_interval = c(100,175),
-                         winsorize_total_rain = T,
+                         winsorize_total_rain = TRUE,
                          total_rain_interval = c(6000,60000),
                          bootstrap_seed = NULL,
-                         bootstrap_parallel = F,
+                         bootstrap_parallel = FALSE,
                          bootstrap_parallel_num_worker = max(1, parallel::detectCores() - 1, na.rm = TRUE),
                          CI_level = 0.95,
                          store_bootstrap_rain = FALSE){
@@ -1001,7 +1001,7 @@ bootstrap_p_value = function(bootstrap_result){
   if(is.null(bootstrap_result)){
     return(NULL)
   }else{
-    return(apply(bootstrap_result,2, function(x){mean(x <= 0, na.rm = T)}))
+    return(apply(bootstrap_result,2, function(x){mean(x <= 0, na.rm = TRUE)}))
   }
 }
 
@@ -1010,7 +1010,7 @@ bootstrap_CI = function(bootstrap_result, level){
   if(is.null(bootstrap_result)){
     return(NULL)
   }else{
-    return(t(apply(bootstrap_result,2, function(x){stats::quantile(x, probs = c( (1-level)/2, 1 - (1-level)/2  ), na.rm = T)})))
+    return(t(apply(bootstrap_result,2, function(x){stats::quantile(x, probs = c( (1-level)/2, 1 - (1-level)/2  ), na.rm = TRUE)})))
   }
 }
 

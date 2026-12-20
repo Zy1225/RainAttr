@@ -6,9 +6,9 @@
 \usage{
 permutation_opt(
   B_permutation = 10000,
-  permute_between_ionizer = T,
-  permute_all_ionizers_between_day = F,
-  permute_between_gaugeday = T,
+  permute_between_ionizer = TRUE,
+  permute_all_ionizers_between_day = FALSE,
+  permute_between_gaugeday = TRUE,
   ionizer_operation_input = ionizer_operation,
   gaugeday_downwind_input = gaugeday_downwind,
   data_target_column_names = c("Target.H.01", "Target.H.02", "Target.H.03",
@@ -17,7 +17,7 @@ permutation_opt(
   ionizer_operation_year_column_name = "Year",
   ionizer_operation_day_column_name = "TrialDay",
   permutation_seed = NULL,
-  permutation_parallel = F,
+  permutation_parallel = FALSE,
   permutation_parallel_num_worker = max(1, parallel::detectCores() - 1, na.rm = TRUE)
 )
 }

@@ -24,7 +24,7 @@ asd  = rain_attr(data = oman,
                  bootstrap_option = bootstrap_option(
                    B_bootstrap = 10000,
                    bootstrap_seed = 123,
-                   bootstrap_parallel = F,
+                   bootstrap_parallel = FALSE,
                    bootstrap_parallel_num_worker = NULL
                  ))
 
@@ -57,7 +57,7 @@ asd_parallel  = rain_attr(data = oman,
                           bootstrap_option = bootstrap_option(
                             B_bootstrap = 10000,
                             bootstrap_seed = 123,
-                            bootstrap_parallel = T,
+                            bootstrap_parallel = TRUE,
                             bootstrap_parallel_num_worker = parallel::detectCores() - 1
                           ))
 end.parallel.time = Sys.time()

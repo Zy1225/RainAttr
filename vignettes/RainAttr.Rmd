@@ -258,7 +258,7 @@ head(coef(boot_perm_result, model = 'downwind_lmm')$ranef_coef)
 
 Residuals of the upwind (first-stage) LMM:
 ```{r}
-head(residuals(boot_perm_result, model = 'upwind_lmm', residual_type = 'response', residual_scaled = T))
+head(residuals(boot_perm_result, model = 'upwind_lmm', residual_type = 'response', residual_scaled = TRUE))
 ```
 
 Prediction using the downwind (second-stage) LMM, which consists of both the estimated fixed effects and the EBLUP of the random intercept:
@@ -348,7 +348,7 @@ annual_map = eda(eda_type = "map_static",
               rain_col_name = 'Rain.Gauge.Measurement',
               day_column_name = 'TrialDay',
               year_column_name = 'Year',
-              use_raw = F,
+              use_raw = FALSE,
               longlat_column_names = c("Gauge.Longitude", "Gauge.Latitude"),
               long_lim = c(55,60),
               lat_lim = c(22,25),
@@ -372,7 +372,7 @@ animated_map = eda(eda_type = "map_dynamic",
               rain_col_name = 'Rain.Gauge.Measurement',
               day_column_name = 'TrialDay',
               year_column_name = 'Year',
-              use_raw = F,
+              use_raw = FALSE,
               longlat_column_names = c("Gauge.Longitude", "Gauge.Latitude"),
               long_lim = c(55,60),
               lat_lim = c(20,25),
@@ -653,7 +653,7 @@ fig11_permutation = ggplot2::ggplot() +
       ggplot2::ylab('Permutation Density') +
       ggplot2::theme_bw() + ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
 
-ggpubr::ggarrange(fig11_bootstrap, fig11_permutation, nrow = 1, common.legend = T, legend = 'bottom')
+ggpubr::ggarrange(fig11_bootstrap, fig11_permutation, nrow = 1, common.legend = TRUE, legend = 'bottom')
 
 ```
 

@@ -217,7 +217,7 @@ citation("RainAttr")
 #> 
 #>   Tho Z, Chambers R, Welsh A (2026). _RainAttr: Attribution and Sample
 #>   Average Treatment Effect for Rainfall Enhancement Trial Data_. R
-#>   package version 0.1.0, <https://github.com/Zy1225/RainAttr>.
+#>   package version 0.1.1, <https://github.com/Zy1225/RainAttr>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -225,14 +225,14 @@ citation("RainAttr")
 #>     title = {RainAttr: Attribution and Sample Average Treatment Effect for Rainfall Enhancement Trial Data},
 #>     author = {Zhi Yang Tho and Raymond Chambers and A. H. Welsh},
 #>     year = {2026},
-#>     note = {R package version 0.1.0},
+#>     note = {R package version 0.1.1},
 #>     url = {https://github.com/Zy1225/RainAttr},
 #>   }
 ```
 
 ## References
 
-Chambers, R., Ranjbar, S., Salvati, N., and Pacini, B. (2022).
-Weighting, informativeness and causal inference, with an application to
-rainfall enhancement. *Journal of the Royal Statistical Society: Series
-A (Statistics in Society)*, **185**, 1584–1612.
+Chambers, R., Beare, S., Peak, S. and Al-Kalbani, M. (2022) Nudging a
+Pseudo-Science Towards a Science—The Role of Statistics in a Rainfall
+Enhancement Trial in Oman. *International Statistical Review*, **90**,
+346–373.

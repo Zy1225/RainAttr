@@ -1,12 +1,12 @@
 Package: RainAttr
 Title: Attribution and Sample Average Treatment Effect for Rainfall Enhancement Trial Data
-Version: 0.1.0
-Date: 2026-11-09
+Version: 0.1.1
+Date: 2026-12-20
 Authors@R: 
     c(person("Zhi Yang", "Tho", , "tzhiyang1995@hotmail.com", role = c("aut", "cre")),
       person("Raymond", "Chambers", , "Raymond.Chambers@anu.edu.au", role = "aut"),
       person("A. H.", "Welsh", , "Alan.Welsh@anu.edu.au", role = "aut"))
-Description: Provides tools for estimating rainfall attribution and the sample average treatment effect in rainfall enhancement trials using a two-stage linear mixed model approach. Includes bias-adjusted attribution estimators, bootstrap confidence intervals and p-values, and permutation p-values based on permuting the ionizer operation schedule. Also provides tools for exploratory data analysis and model diagnostics.
+Description: Estimates rainfall attribution and the sample average treatment effect in rainfall enhancement trials using a two-stage linear mixed model approach. Includes bias-adjusted attribution estimators, bootstrap confidence intervals and p-values, and permutation p-values based on permuting the ionizer operation schedule. Also supports exploratory data analysis and model diagnostics. For more details, see Chambers et al. (2022a) <doi:10.1111/insr.12486>, Chambers et al. (2022b) <doi:10.1111/rssa.12873> and Tho et al. (2026) <doi:10.48550/arXiv.2607.21991>.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
